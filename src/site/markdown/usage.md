@@ -1,12 +1,3 @@
-title: Usage
-author:
-- Dan Tran
-- Dennis Lundberg
-- Robert Scholte
-- Adrian Price
-- Karl Heinz Marbaise
-date: 2017-01-29
-
 <!--
 The MIT License
 

@@ -1,9 +1,3 @@
-title: Introduction
-author:
-- Dennis Lundberg
-- Karl Heinz Marbaise
-date: 2016-08-12
-
 <!--
 The MIT License
 
