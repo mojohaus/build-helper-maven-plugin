@@ -88,6 +88,8 @@
     <mavenVersion>3.9.16</mavenVersion>
     <resolverVersion>1.9.27</resolverVersion>
     <minimalMavenBuildVersion>3.9.0</minimalMavenBuildVersion>
+    <!-- filtered into the released-version ITs; mojo-parent 98 no longer defines it -->
+    <maven-antrun-plugin.version>3.2.0</maven-antrun-plugin.version>
     <scmpublish.content>${project.build.directory}/staging/build-helper-maven-plugin</scmpublish.content>
     <project.build.outputTimestamp>2026-11-29T20:53:07Z</project.build.outputTimestamp>
   </properties>
