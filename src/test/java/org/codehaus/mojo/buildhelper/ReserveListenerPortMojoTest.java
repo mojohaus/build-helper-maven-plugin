@@ -29,6 +29,7 @@ import javax.inject.Inject;
 import java.io.File;
 import java.io.InputStream;
 import java.lang.reflect.Field;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -171,7 +172,7 @@ class ReserveListenerPortMojoTest {
     @InjectMojo(goal = "reserve-network-port", pom = URLS)
     void readsThePortNamesFromFileUrlsAndTheConfiguredNames(ReserveListenerPortMojo mojo) throws Exception {
         File names = new File(tempDir, "names.txt");
-        Files.write(names.toPath(), "# Port names\nfromFile\n".getBytes("UTF-8"));
+        Files.write(names.toPath(), "# Port names\nfromFile\n".getBytes(StandardCharsets.UTF_8));
         set(mojo, "urls", new String[] {names.toURI().toString()});
         set(mojo, "portNames", new String[] {"configured"});
         mojo.setPluginContext(new HashMap<>());
