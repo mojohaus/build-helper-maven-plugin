@@ -88,8 +88,6 @@
     <mavenVersion>3.9.16</mavenVersion>
     <resolverVersion>1.9.27</resolverVersion>
     <minimalMavenBuildVersion>3.9.0</minimalMavenBuildVersion>
-    <!-- filtered into the released-version ITs; mojo-parent 98 no longer defines it -->
-    <maven-antrun-plugin.version>3.2.0</maven-antrun-plugin.version>
     <scmpublish.content>${project.build.directory}/staging/build-helper-maven-plugin</scmpublish.content>
     <project.build.outputTimestamp>2026-11-29T20:53:07Z</project.build.outputTimestamp>
   </properties>
@@ -233,11 +231,9 @@
                 <aether.remoteRepositoryFilter.prefixes.basedir>${settings.localRepository}/.meta</aether.remoteRepositoryFilter.prefixes.basedir>
               </properties>
               <settingsFile>src/it/settings.xml</settingsFile>
-              <!-- the released-version ITs resolve their lifecycle plugins from Central; install them before the ITs run in parallel -->
+              <!-- remove-project-artifact runs install, which the main build never resolves -->
               <extraArtifacts>
-                <extraArtifact>org.apache.maven.plugins:maven-resources-plugin:${maven-resources-plugin.version}:jar</extraArtifact>
-                <extraArtifact>org.apache.maven.plugins:maven-compiler-plugin:${maven-compiler-plugin.version}:jar</extraArtifact>
-                <extraArtifact>org.apache.maven.plugins:maven-surefire-plugin:${maven-surefire-plugin.version}:jar</extraArtifact>
+                <extraArtifact>org.apache.maven.plugins:maven-install-plugin:${maven-install-plugin.version}:jar</extraArtifact>
               </extraArtifacts>
               <cloneProjectsTo>${project.build.directory}/it</cloneProjectsTo>
             </configuration>

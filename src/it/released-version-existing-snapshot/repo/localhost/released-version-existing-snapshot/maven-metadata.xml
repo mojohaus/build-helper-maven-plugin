@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata>
+  <groupId>localhost</groupId>
+  <artifactId>released-version-existing-snapshot</artifactId>
+  <versioning>
+    <versions>
+      <version>1.0</version>
+      <version>1.1</version>
+      <version>1.2-SNAPSHOT</version>
+    </versions>
+  </versioning>
+</metadata>

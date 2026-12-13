@@ -1,13 +1,13 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
-  <groupId>org.codehaus.mojo</groupId>
-  <artifactId>build-helper-maven-plugin-released-version-it</artifactId>
+  <!-- no repository holds a release of this artifact -->
+  <groupId>localhost</groupId>
+  <artifactId>released-version-none</artifactId>
   <version>1.0-SNAPSHOT</version>
-  <name>build-helper-maven-plugin-released-version-it</name>
+  <packaging>pom</packaging>
 
   <build>
-    <defaultGoal>package</defaultGoal>
     <plugins>
       <plugin>
         <groupId>@project.groupId@</groupId>
@@ -25,42 +25,6 @@
           </execution>
         </executions>
       </plugin>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-antrun-plugin</artifactId>
-        <version>@maven-antrun-plugin.version@</version>
-        <executions>
-          <execution>
-            <id>mk-target-dir</id>
-            <phase>compile</phase>
-            <goals>
-              <goal>run</goal>
-            </goals>
-            <configuration>
-              <target>
-                <mkdir dir="${project.build.directory}" />
-              </target>
-            </configuration>
-          </execution>
-          
-          <execution>
-            <id>echo-released-version</id>
-            <phase>test</phase>
-            <goals>
-              <goal>run</goal>
-            </goals>
-            <configuration>
-              <target>
-                <echo>myReleasedVersion.version=${myReleasedVersion.version}</echo>
-                <echo>myReleasedVersion.majorVersion=${myReleasedVersion.majorVersion}</echo>
-                <echo>myReleasedVersion.minorVersion=${myReleasedVersion.minorVersion}</echo>
-                <echo>myReleasedVersion.incrementalVersion=${myReleasedVersion.incrementalVersion}</echo>
-              </target>
-            </configuration>
-          </execution>
-        </executions>
-      </plugin>
     </plugins>
   </build>
-
 </project>
