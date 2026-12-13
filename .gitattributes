@@ -1,0 +1,2 @@
+# the mock repositories ship checksums of these files: keep their bytes as committed
+src/it/*/repo/** -text
