@@ -25,8 +25,10 @@ package org.codehaus.mojo.buildhelper;
  */
 
 import java.lang.reflect.Field;
+import java.text.DateFormat;
 import java.time.Instant;
 import java.util.Date;
+import java.util.Locale;
 import java.util.TimeZone;
 
 import org.apache.maven.execution.DefaultMavenExecutionRequest;
@@ -44,6 +46,7 @@ import org.junit.jupiter.params.provider.NullSource;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @ResourceLock(Resources.TIME_ZONE)
 class TimestampPropertyMojoTest {
@@ -114,6 +117,17 @@ class TimestampPropertyMojoTest {
         setParameter("pattern", "yyyy-MM-dd HH:mm XXX");
 
         assertTimestamp(expected);
+    }
+
+    @Test
+    void usesShortDateTimeFormatWithoutPattern() throws Exception {
+        setParameter("pattern", null);
+        setParameter("locale", "en_US");
+        DateFormat format = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, Locale.US);
+        format.setTimeZone(TimeZone.getTimeZone("GMT"));
+
+        assertTimestamp(format.format(Date.from(Instant.parse("2021-02-04T01:00:00Z"))));
+        assertTrue(mojo.getProject().getProperties().getProperty("build.date").startsWith("2/4/21"));
     }
 
     private void assertTimestamp(String expected) throws Exception {
