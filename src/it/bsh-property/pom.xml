@@ -13,6 +13,12 @@
   </description>
 
   <build>
+    <resources>
+      <resource>
+        <directory>src/main/resources</directory>
+        <filtering>true</filtering>
+      </resource>
+    </resources>
     <plugins>
       <plugin>
         <groupId>@project.groupId@</groupId>
@@ -25,14 +31,14 @@
             </goals>
             <configuration>
               <properties>
-                <property>name</property>
-                <property>root</property>
-                <property>local</property>
+                <property>bshName</property>
+                <property>bshRoot</property>
+                <property>bshLocal</property>
               </properties>
               <source>
-                name = project.getName();
-                root = session.getExecutionRootDirectory();
-                local = settings.getLocalRepository();
+                bshName = project.getName();
+                bshRoot = session.getExecutionRootDirectory();
+                bshLocal = settings.getLocalRepository();
                 plexus = session.getContainer();
               </source>
             </configuration>
