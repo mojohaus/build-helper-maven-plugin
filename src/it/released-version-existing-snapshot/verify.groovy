@@ -1,11 +1,6 @@
-File file = new File(basedir, "build.log")
-assert file.exists()
+def text = new File(basedir, "build.log").getText("utf-8")
 
-String text = file.getText("utf-8")
-
-// we have SNAPSHOT on list
-assert text.matches('(?ms)^.*Resolved versions: .*-SNAPSHOT.*$')
-
-// but released version is not a SNAPSHOT
-assert text.matches('(?ms)^.*Released version: .*$')
-assert !text.matches('(?ms)^.*Released version: .*-SNAPSHOT.*$')
+// the SNAPSHOT is resolved, but the released version is the highest release
+assert text =~ /Resolved versions: \[.*1\.2-SNAPSHOT.*\]/
+assert text.contains("Released version: 1.1")
+assert text.contains('define property myReleasedVersion.version = "1.1"')

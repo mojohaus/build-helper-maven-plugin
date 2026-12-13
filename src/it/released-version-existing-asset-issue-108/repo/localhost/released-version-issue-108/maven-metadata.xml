@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata>
+  <groupId>localhost</groupId>
+  <artifactId>released-version-issue-108</artifactId>
+  <versioning>
+    <versions>
+      <version>1.0</version>
+      <version>1.4.2</version>
+    </versions>
+  </versioning>
+</metadata>

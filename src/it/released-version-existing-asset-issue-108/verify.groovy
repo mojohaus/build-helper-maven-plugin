@@ -1,12 +1,7 @@
-File file = new File(basedir, "build.log")
-assert file.exists()
+def text = new File(basedir, "build.log").getText("utf-8")
 
-String text = file.getText("utf-8")
-
-// assert latest release of org.apache.continuum:continuum - it's in apache attic, there will be no new releases any more
-assert text.contains("myReleasedVersion.version=1.4.2")
-assert text.contains("myReleasedVersion.majorVersion=1")
-assert text.contains("myReleasedVersion.minorVersion=4")
-assert text.contains("myReleasedVersion.incrementalVersion=2")
-
-return true
+// the highest release in repo/localhost/released-version-issue-108/maven-metadata.xml
+assert text.contains('define property myReleasedVersion.version = "1.4.2"')
+assert text.contains('define property myReleasedVersion.majorVersion = "1"')
+assert text.contains('define property myReleasedVersion.minorVersion = "4"')
+assert text.contains('define property myReleasedVersion.incrementalVersion = "2"')
