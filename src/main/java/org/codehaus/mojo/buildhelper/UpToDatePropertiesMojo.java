@@ -24,7 +24,9 @@ package org.codehaus.mojo.buildhelper;
  * SOFTWARE.
  */
 
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.apache.maven.plugin.MojoExecutionException;
 import org.apache.maven.plugin.MojoFailureException;
@@ -53,6 +55,14 @@ public class UpToDatePropertiesMojo extends AbstractUpToDatePropertyMojo {
     @Parameter(property = "buildhelper.uptodateproperties.skip", defaultValue = "false")
     private boolean skip;
 
+    // Collected and set in one call: Maven 4 copies all the project properties on each change
+    private final Map<String, String> collected = new LinkedHashMap<>();
+
+    @Override
+    protected void defineProperty(String name, String value) {
+        collected.put(name, value);
+    }
+
     /** {@inheritDoc} */
     @Override
     public void execute() throws MojoExecutionException, MojoFailureException {
@@ -65,6 +75,7 @@ public class UpToDatePropertiesMojo extends AbstractUpToDatePropertyMojo {
             for (UpToDatePropertySetting config : upToDatePropertySettings) {
                 this.execute(config);
             }
+            defineProperties(collected);
         }
     }
 }

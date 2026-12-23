@@ -25,7 +25,9 @@ package org.codehaus.mojo.buildhelper;
  */
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.apache.maven.plugin.MojoExecutionException;
 import org.apache.maven.plugin.MojoFailureException;
@@ -47,11 +49,20 @@ public class RegexPropertiesMojo extends AbstractRegexPropertyMojo {
     @Parameter(required = false)
     private List<RegexPropertySetting> regexPropertySettings = new ArrayList<>();
 
+    // Collected and set in one call: Maven 4 copies all the project properties on each change
+    private final Map<String, String> collected = new LinkedHashMap<>();
+
+    @Override
+    protected void defineProperty(String name, String value) {
+        collected.put(name, value);
+    }
+
     @Override
     public void execute() throws MojoExecutionException, MojoFailureException {
 
         for (RegexPropertySetting setting : regexPropertySettings) {
             this.execute(setting);
         }
+        defineProperties(collected);
     }
 }
