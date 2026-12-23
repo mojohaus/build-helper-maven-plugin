@@ -38,7 +38,9 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Properties;
 
 import org.apache.maven.plugin.AbstractMojo;
@@ -126,11 +128,8 @@ public class ReserveListenerPortMojo extends AbstractMojo {
 
     @Override
     public void execute() throws MojoExecutionException {
-        Properties properties = project.getProperties();
-
-        if (outputFile != null) {
-            properties = new Properties();
-        }
+        // Set in one call at the end: Maven 4 copies all the project properties on each change
+        final Map<String, String> ports = new LinkedHashMap<>();
 
         loadUrls();
 
@@ -143,7 +142,7 @@ public class ReserveListenerPortMojo extends AbstractMojo {
                     sockets.add(socket);
 
                     final String unusedPort = Integer.toString(socket.getLocalPort());
-                    properties.put(portName, unusedPort);
+                    ports.put(portName, unusedPort);
                     getReservedPorts().add(socket.getLocalPort());
                     this.getLog().info("Reserved port " + unusedPort + " for " + portName);
                 } catch (IOException e) {
@@ -152,13 +151,17 @@ public class ReserveListenerPortMojo extends AbstractMojo {
             }
 
             // Write the file -- still hold onto the ports
-            if (outputFile != null) {
+            if (outputFile == null) {
+                project.getProperties().putAll(ports);
+            } else {
                 try {
                     createOutputDirectoryIfNotExist(outputFile);
                 } catch (IOException e) {
                     throw new MojoExecutionException(e.getMessage());
                 }
 
+                Properties properties = new Properties();
+                properties.putAll(ports);
                 try (OutputStream os = new FileOutputStream(outputFile)) {
                     properties.store(os, null);
                 } catch (Exception e) {
