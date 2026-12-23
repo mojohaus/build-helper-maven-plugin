@@ -1,5 +1,8 @@
 package org.codehaus.mojo.buildhelper;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 import org.apache.maven.plugins.annotations.LifecyclePhase;
 import org.apache.maven.plugins.annotations.Mojo;
 import org.apache.maven.plugins.annotations.Parameter;
@@ -157,20 +160,20 @@ public class ParseVersionMojo extends AbstractDefinePropertyMojo {
         parseVersion(versionString);
     }
 
-    private void defineVersionProperty(String name, String value) {
-        defineProperty(propertyPrefix + '.' + name, value);
+    private void defineVersionProperty(Map<String, String> properties, String name, String value) {
+        properties.put(propertyPrefix + '.' + name, value);
     }
 
-    private void defineFormattedVersionProperty(String name, String value) {
-        defineProperty(formattedPropertyPrefix + '.' + name, value);
+    private void defineFormattedVersionProperty(Map<String, String> properties, String name, String value) {
+        properties.put(formattedPropertyPrefix + '.' + name, value);
     }
 
-    private void defineVersionProperty(String name, int value) {
-        defineVersionProperty(name, Integer.toString(value));
+    private void defineVersionProperty(Map<String, String> properties, String name, int value) {
+        defineVersionProperty(properties, name, Integer.toString(value));
     }
 
-    private void defineVersionProperty(String name, long value) {
-        defineVersionProperty(name, Long.toString(value));
+    private void defineVersionProperty(Map<String, String> properties, String name, long value) {
+        defineVersionProperty(properties, name, Long.toString(value));
     }
 
     /**
@@ -188,29 +191,34 @@ public class ParseVersionMojo extends AbstractDefinePropertyMojo {
         getLog().debug("   buildnumber: " + artifactVersion.getBuildNumber());
         getLog().debug("     qualifier: " + artifactVersion.getQualifier());
 
-        defineVersionProperty("majorVersion", artifactVersion.getMajor());
-        defineVersionProperty("minorVersion", artifactVersion.getMinor());
-        defineVersionProperty("incrementalVersion", artifactVersion.getPatch());
-        defineVersionProperty("buildNumber", artifactVersion.getBuildNumber());
+        Map<String, String> properties = new LinkedHashMap<>();
+        defineVersionProperty(properties, "majorVersion", artifactVersion.getMajor());
+        defineVersionProperty(properties, "minorVersion", artifactVersion.getMinor());
+        defineVersionProperty(properties, "incrementalVersion", artifactVersion.getPatch());
+        defineVersionProperty(properties, "buildNumber", artifactVersion.getBuildNumber());
 
-        defineVersionProperty("nextMajorVersion", artifactVersion.getMajor() + 1);
-        defineVersionProperty("nextMinorVersion", artifactVersion.getMinor() + 1);
-        defineVersionProperty("nextIncrementalVersion", artifactVersion.getPatch() + 1);
-        defineVersionProperty("nextBuildNumber", artifactVersion.getBuildNumber() + 1);
+        defineVersionProperty(properties, "nextMajorVersion", artifactVersion.getMajor() + 1);
+        defineVersionProperty(properties, "nextMinorVersion", artifactVersion.getMinor() + 1);
+        defineVersionProperty(properties, "nextIncrementalVersion", artifactVersion.getPatch() + 1);
+        defineVersionProperty(properties, "nextBuildNumber", artifactVersion.getBuildNumber() + 1);
 
-        defineFormattedVersionProperty("majorVersion", String.format(formatMajor, artifactVersion.getMajor()));
-        defineFormattedVersionProperty("minorVersion", String.format(formatMinor, artifactVersion.getMinor()));
         defineFormattedVersionProperty(
-                "incrementalVersion", String.format(formatIncremental, artifactVersion.getPatch()));
+                properties, "majorVersion", String.format(formatMajor, artifactVersion.getMajor()));
         defineFormattedVersionProperty(
-                "buildNumber", String.format(formatBuildNumber, artifactVersion.getBuildNumber()));
+                properties, "minorVersion", String.format(formatMinor, artifactVersion.getMinor()));
+        defineFormattedVersionProperty(
+                properties, "incrementalVersion", String.format(formatIncremental, artifactVersion.getPatch()));
+        defineFormattedVersionProperty(
+                properties, "buildNumber", String.format(formatBuildNumber, artifactVersion.getBuildNumber()));
 
-        defineFormattedVersionProperty("nextMajorVersion", String.format(formatMajor, artifactVersion.getMajor() + 1));
-        defineFormattedVersionProperty("nextMinorVersion", String.format(formatMinor, artifactVersion.getMinor() + 1));
         defineFormattedVersionProperty(
-                "nextIncrementalVersion", String.format(formatIncremental, artifactVersion.getPatch() + 1));
+                properties, "nextMajorVersion", String.format(formatMajor, artifactVersion.getMajor() + 1));
         defineFormattedVersionProperty(
-                "nextBuildNumber", String.format(formatBuildNumber, artifactVersion.getBuildNumber() + 1));
+                properties, "nextMinorVersion", String.format(formatMinor, artifactVersion.getMinor() + 1));
+        defineFormattedVersionProperty(
+                properties, "nextIncrementalVersion", String.format(formatIncremental, artifactVersion.getPatch() + 1));
+        defineFormattedVersionProperty(
+                properties, "nextBuildNumber", String.format(formatBuildNumber, artifactVersion.getBuildNumber() + 1));
 
         String osgi = artifactVersion.getAsOSGiVersion();
 
@@ -222,10 +230,12 @@ public class ParseVersionMojo extends AbstractDefinePropertyMojo {
             qualifierQuestion = qualifierPrefix;
         }
 
-        defineVersionProperty("qualifier", qualifier);
-        defineVersionProperty("qualifier?", qualifierQuestion + qualifier);
+        defineVersionProperty(properties, "qualifier", qualifier);
+        defineVersionProperty(properties, "qualifier?", qualifierQuestion + qualifier);
 
-        defineVersionProperty("osgiVersion", osgi);
+        defineVersionProperty(properties, "osgiVersion", osgi);
+
+        defineProperties(properties);
     }
 
     /**

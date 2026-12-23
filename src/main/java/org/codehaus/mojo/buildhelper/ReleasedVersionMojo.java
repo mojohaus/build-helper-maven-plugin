@@ -26,6 +26,8 @@ package org.codehaus.mojo.buildhelper;
 
 import javax.inject.Inject;
 
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Objects;
 
 import org.apache.maven.artifact.ArtifactUtils;
@@ -77,12 +79,12 @@ public class ReleasedVersionMojo extends AbstractDefinePropertyMojo {
     @Parameter(defaultValue = "releasedVersion")
     private String propertyPrefix;
 
-    private void defineVersionProperty(String name, String value) {
-        defineProperty(propertyPrefix + '.' + name, Objects.toString(value, ""));
+    private void defineVersionProperty(Map<String, String> properties, String name, String value) {
+        properties.put(propertyPrefix + '.' + name, Objects.toString(value, ""));
     }
 
-    private void defineVersionProperty(String name, int value) {
-        defineVersionProperty(name, Integer.toString(value));
+    private void defineVersionProperty(Map<String, String> properties, String name, int value) {
+        defineVersionProperty(properties, name, Integer.toString(value));
     }
 
     @Inject
@@ -139,12 +141,14 @@ public class ReleasedVersionMojo extends AbstractDefinePropertyMojo {
                     releasedVersionValue = releasedVersionValue.substring(0, dashIndex);
                 }
 
-                defineVersionProperty("version", releasedVersionValue);
-                defineVersionProperty("majorVersion", releasedVersion.getMajorVersion());
-                defineVersionProperty("minorVersion", releasedVersion.getMinorVersion());
-                defineVersionProperty("incrementalVersion", releasedVersion.getIncrementalVersion());
-                defineVersionProperty("buildNumber", releasedVersion.getBuildNumber());
-                defineVersionProperty("qualifier", releasedVersion.getQualifier());
+                Map<String, String> properties = new LinkedHashMap<>();
+                defineVersionProperty(properties, "version", releasedVersionValue);
+                defineVersionProperty(properties, "majorVersion", releasedVersion.getMajorVersion());
+                defineVersionProperty(properties, "minorVersion", releasedVersion.getMinorVersion());
+                defineVersionProperty(properties, "incrementalVersion", releasedVersion.getIncrementalVersion());
+                defineVersionProperty(properties, "buildNumber", releasedVersion.getBuildNumber());
+                defineVersionProperty(properties, "qualifier", releasedVersion.getQualifier());
+                defineProperties(properties);
             } else {
                 getLog().debug("No released version found.");
             }

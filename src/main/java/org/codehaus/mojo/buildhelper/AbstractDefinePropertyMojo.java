@@ -24,6 +24,8 @@ package org.codehaus.mojo.buildhelper;
  * SOFTWARE.
  */
 
+import java.util.Map;
+
 import org.apache.maven.plugin.AbstractMojo;
 import org.apache.maven.plugins.annotations.Parameter;
 import org.apache.maven.project.MavenProject;
@@ -41,6 +43,19 @@ public abstract class AbstractDefinePropertyMojo extends AbstractMojo {
         }
 
         project.getProperties().put(name, value);
+    }
+
+    /**
+     * Defines all the given properties in one call: Maven 4 copies all the project properties on each change.
+     *
+     * @param properties the names and values to define
+     */
+    protected void defineProperties(Map<String, String> properties) {
+        if (getLog().isDebugEnabled()) {
+            properties.forEach((name, value) -> getLog().debug("define property " + name + " = \"" + value + "\""));
+        }
+
+        project.getProperties().putAll(properties);
     }
 
     /**
