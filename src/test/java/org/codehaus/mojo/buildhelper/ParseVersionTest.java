@@ -24,6 +24,7 @@ package org.codehaus.mojo.buildhelper;
  * SOFTWARE.
  */
 
+import java.util.Map;
 import java.util.Properties;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -41,8 +42,8 @@ class ParseVersionTest {
         }
 
         @Override
-        protected void defineProperty(String name, String value) {
-            properties.put(name, value);
+        protected void defineProperties(Map<String, String> versionProperties) {
+            properties.putAll(versionProperties);
         }
     }
 
