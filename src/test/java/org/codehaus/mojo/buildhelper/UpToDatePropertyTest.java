@@ -27,15 +27,22 @@ package org.codehaus.mojo.buildhelper;
 import javax.inject.Inject;
 
 import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 import org.apache.commons.io.FileUtils;
 import org.apache.maven.api.plugin.testing.Basedir;
 import org.apache.maven.api.plugin.testing.InjectMojo;
 import org.apache.maven.api.plugin.testing.MojoTest;
+import org.apache.maven.plugin.logging.Log;
 import org.apache.maven.project.MavenProject;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.ArgumentMatchers.contains;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 /**
  * The uptodate-property and uptodate-properties goals, configured by {@code src/test/resources/uptodate/*.xml} and run
@@ -68,6 +75,23 @@ class UpToDatePropertyTest {
         mojo.execute();
 
         assertEquals("uptodate", project.getProperties().getProperty("propname-glob"));
+    }
+
+    @Test
+    @Basedir("target/uptodate/uptodate-glob-debug")
+    @InjectMojo(goal = "uptodate-property", pom = "classpath:/uptodate/uptodate-glob.xml")
+    void ignoresUnmappedSourceWithDebugLogging(UpToDatePropertyMojo mojo) throws Exception {
+        fixture("uptodate-glob");
+        Path unmapped = project.getBasedir().toPath().resolve("src/main/resources/source/dirA/notes.txt");
+        Files.createFile(unmapped);
+        Log log = mock(Log.class);
+        when(log.isDebugEnabled()).thenReturn(true);
+        mojo.setLog(log);
+
+        mojo.execute();
+
+        assertEquals("uptodate", project.getProperties().getProperty("propname-glob"));
+        verify(log).debug(contains("No target mapped for " + unmapped));
     }
 
     @Test

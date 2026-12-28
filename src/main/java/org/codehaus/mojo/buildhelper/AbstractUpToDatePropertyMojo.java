@@ -68,6 +68,10 @@ abstract class AbstractUpToDatePropertyMojo extends AbstractDefinePropertyMojo {
                     boolean isUpToDate = isUpToDate(srcFile, targetFile);
 
                     if (getLog().isDebugEnabled()) {
+                        if (targetFile == null) {
+                            getLog().debug("No target mapped for " + srcFile);
+                            return isUpToDate;
+                        }
                         try {
                             StringBuilder msg = new StringBuilder(targetFile.getCanonicalPath());
                             if (!targetFile.exists()) {
