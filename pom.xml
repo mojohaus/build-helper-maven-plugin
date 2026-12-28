@@ -86,6 +86,8 @@
     <!-- run the ITs in parallel -->
     <invoker.parallelThreads>1C</invoker.parallelThreads>
     <mavenVersion>3.9.16</mavenVersion>
+    <!-- Groovy 4.0.33 cannot read JDK 28 class files in the Invoker hooks. -->
+    <maven-invoker-plugin.groovy.version>4.0.34</maven-invoker-plugin.groovy.version>
     <resolverVersion>1.9.27</resolverVersion>
     <minimalMavenBuildVersion>3.9.0</minimalMavenBuildVersion>
     <scmpublish.content>${project.build.directory}/staging/build-helper-maven-plugin</scmpublish.content>
