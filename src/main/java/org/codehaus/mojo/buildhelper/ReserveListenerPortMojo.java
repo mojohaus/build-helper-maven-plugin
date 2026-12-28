@@ -328,10 +328,7 @@ public class ReserveListenerPortMojo extends AbstractMojo {
             if (getLog().isDebugEnabled()) {
                 getLog().debug("Loading port names from " + resource);
             }
-            final InputStream stream = resource.getInputStream();
-
-            try {
-                BufferedReader reader = new BufferedReader(new InputStreamReader(stream));
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(resource.getInputStream()))) {
                 List<String> names = new ArrayList<>();
                 String line;
                 while ((line = reader.readLine()) != null) {
@@ -348,8 +345,6 @@ public class ReserveListenerPortMojo extends AbstractMojo {
                     System.arraycopy(portNames, 0, tPortNames, names.size(), portNames.length);
                 }
                 portNames = tPortNames;
-            } finally {
-                stream.close();
             }
         } catch (IOException e) {
             throw new MojoExecutionException("Error reading port names from \"" + resource + "\"", e);
