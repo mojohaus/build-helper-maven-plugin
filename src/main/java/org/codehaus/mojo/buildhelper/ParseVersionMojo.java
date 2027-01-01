@@ -27,7 +27,7 @@ import org.codehaus.mojo.buildhelper.versioning.DefaultVersioning;
  *  &lt;majorversion [&gt; . &lt;minorversion [&gt; . &lt;incrementalversion ] ] [&gt; - &lt;buildnumber | qualifier ]&gt;
  * </pre>
  *
- * It will be tried to parse the version as an OSGi version. It this is successful the following property will be set
+ * It will be tried to parse the version as an OSGi version. If this is successful the following property will be set
  * accordingly. If this is not possible a warning will be emitted.
  *
  * <pre>
